@@ -1,13 +1,21 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { useRouter } from 'next/navigation'
 import type { User } from '../page'
 import Dashboard from '@/components/Dashboard'
 import AlertsPage from '@/components/AlertsPage'
 import HistoryPage from '@/components/HistoryPage'
 import ReportPage from '@/components/ReportPage'
 import ProfilePage from '@/components/ProfilePage'
+import React from 'react'
+
+declare global {
+  namespace JSX {
+    interface IntrinsicElements {
+      [elemName: string]: any
+    }
+  }
+}
 
 type Page = 'dashboard' | 'alerts' | 'history' | 'report' | 'profile'
 
@@ -20,22 +28,23 @@ const NAV: { id: Page; icon: string; label: string }[] = [
 ]
 
 export default function DashboardLayout() {
-  const router = useRouter()
   const [user, setUser] = useState<User | null>(null)
   const [page, setPage] = useState<Page>('dashboard')
   const criticalCount = 5
 
+  const redirectToRoot = () => { window.location.href = '/' }
+
   useEffect(() => {
     try {
       const s = sessionStorage.getItem('iocl_session')
-      if (!s) { router.push('/'); return }
+      if (!s) { redirectToRoot(); return }
       setUser(JSON.parse(s))
-    } catch { router.push('/') }
+    } catch { redirectToRoot() }
   }, [])
 
   function handleLogout() {
     sessionStorage.removeItem('iocl_session')
-    router.push('/')
+    redirectToRoot()
   }
 
   if (!user) return (
@@ -90,7 +99,7 @@ export default function DashboardLayout() {
             </div>
           ))}
           <div style={{ margin: '10px 16px', borderTop: '1px solid rgba(255,255,255,0.06)' }} />
-          <button className="machine-suite-btn" onClick={() => router.push('/')}>
+          <button className="machine-suite-btn" onClick={redirectToRoot}>
             <span style={{ fontSize: 15 }}>⚙️</span>
             <span>Machine Suite</span>
             <span style={{ marginLeft: 'auto', fontSize: 11 }}>↗</span>

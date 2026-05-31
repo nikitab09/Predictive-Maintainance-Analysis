@@ -67,9 +67,15 @@ def register():
         if cursor.fetchone():
             return jsonify({'success': False, 'error': 'Already registered'}), 400
         cursor.execute("""
-            INSERT INTO users (name, emp_id, dept, email, password)
-            VALUES (%s, %s, %s, %s, %s)
-        """, (data['name'], data['empId'], data['dept'], data['email'], data['password']))
+    INSERT INTO users (full_name, employee_id, department, email, password)
+    VALUES (%s, %s, %s, %s, %s)
+""", (
+    data['name'],
+    data['empId'],
+    data['dept'],
+    data['email'],
+    data['password']
+))
         db.commit()
         return jsonify({'success': True})
     except Exception as e:

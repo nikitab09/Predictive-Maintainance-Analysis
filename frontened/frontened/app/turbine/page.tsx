@@ -1,6 +1,6 @@
-'use client'
+"use client"
 
-import { useState } from 'react'
+import React, { useState } from 'react'
 import { Send, Minus, ArrowLeft, Zap } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { pageStyles } from '../pump/page'
@@ -97,7 +97,7 @@ export default function TurbinePage({ onBack }: Props) {
                     step="any"
                     placeholder={placeholder}
                     value={inputs[key] ?? ''}
-                    onChange={e => handleChange(key, e.target.value)}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleChange(key, e.target.value)}
                     className="field-input turbine-input"
                   />
                 </div>
@@ -147,7 +147,7 @@ export default function TurbinePage({ onBack }: Props) {
         )}
       </div>
 
-      <style>{pageStyles('turbine')}</style>
+      <style>{pageStyles('turbine' as any)}</style>
     </main>
   )
 }
